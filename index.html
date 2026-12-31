@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy New Year, my love! ❤️</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; overflow: hidden; }
+  body {
+    background:
+      radial-gradient(60vmax 60vmax at 18% 12%, rgba(255, 90, 150, .28), transparent 60%),
+      radial-gradient(55vmax 55vmax at 82% 20%, rgba(200, 80, 255, .22), transparent 60%),
+      radial-gradient(60vmax 60vmax at 50% 110%, rgba(255, 70, 120, .28), transparent 60%),
+      linear-gradient(160deg, #1a0a2e 0%, #2b0f45 35%, #120820 100%);
+    font-family: "Georgia", "Palatino Linotype", "Times New Roman", serif;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+  }
+
+  /* soft glowing light rays */
+  .rays {
+    position: fixed; inset: -20%;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      conic-gradient(from 0deg at 50% 50%,
+        rgba(255, 170, 200, .07) 0deg 14deg, transparent 14deg 36deg,
+        rgba(255, 140, 200, .06) 36deg 50deg, transparent 50deg 80deg,
+        rgba(255, 180, 210, .05) 80deg 92deg, transparent 92deg 128deg,
+        rgba(255, 140, 200, .07) 128deg 142deg, transparent 142deg 180deg,
+        rgba(255, 170, 200, .06) 180deg 196deg, transparent 196deg 230deg,
+        rgba(255, 140, 200, .06) 230deg 244deg, transparent 244deg 282deg,
+        rgba(255, 180, 210, .05) 282deg 294deg, transparent 294deg 330deg,
+        rgba(255, 140, 200, .07) 330deg 344deg, transparent 344deg 360deg);
+    filter: blur(28px);
+    animation: spin 120s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* bokeh sparkles */
+  .bokeh {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  }
+  .bokeh span {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 200, 220, .9) 0%, rgba(255, 130, 170, .35) 45%, transparent 70%);
+    animation: twinkle var(--d) ease-in-out infinite alternate;
+    opacity: .5;
+  }
+  @keyframes twinkle {
+    from { transform: scale(.7); opacity: .15; }
+    to   { transform: scale(1.25); opacity: .65; }
+  }
+
+  /* floating hearts */
+  .heart-field { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+  .heart {
+    position: absolute;
+    bottom: -12vh;
+    width: var(--s);
+    height: var(--s);
+    background: var(--c);
+    transform: rotate(-45deg);
+    opacity: 0;
+    animation: rise linear infinite;
+    will-change: transform, opacity;
+  }
+  .heart::before, .heart::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--c);
+    border-radius: 50%;
+  }
+  .heart::before { top: -50%; left: 0; }
+  .heart::after  { left: 50%; top: 0; }
+  @keyframes rise {
+    0%   { transform: translateY(0) rotate(-45deg) scale(.7) translateX(0); opacity: 0; }
+    12%  { opacity: var(--o); }
+    50%  { transform: translateY(-60vh) rotate(-45deg) scale(1) translateX(var(--drift)); }
+    88%  { opacity: var(--o); }
+    100% { transform: translateY(-125vh) rotate(-45deg) scale(1.15) translateX(calc(var(--drift) * -1)); opacity: 0; }
+  }
+
+  .card {
+    position: relative;
+    z-index: 2;
+    width: min(620px, calc(100% - 32px));
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    margin: 16px;
+    padding: clamp(26px, 5vw, 48px) clamp(22px, 5vw, 48px);
+    text-align: center;
+    background: linear-gradient(170deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .05));
+    border: 1px solid rgba(255, 200, 220, .28);
+    border-radius: 28px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow:
+      0 24px 70px rgba(0, 0, 0, .5),
+      inset 0 1px 0 rgba(255, 255, 255, .18),
+      0 0 80px rgba(255, 90, 150, .12);
+    animation: cardIn 1.2s ease both;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(18px) scale(.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .card h1 {
+    margin: 0 0 6px;
+    font-size: clamp(23px, 5.4vw, 36px);
+    font-weight: 700;
+    letter-spacing: .3px;
+    line-height: 1.25;
+    background: linear-gradient(90deg, #ffd6e4, #ff9fc0, #ffd6e4);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 24px rgba(255, 120, 170, .25);
+  }
+  .card .sub {
+    margin: 0 0 20px;
+    font-size: clamp(11px, 2vw, 13px);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255, 210, 225, .75);
+  }
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 22px;
+    color: #ff8fb3;
+    font-size: 15px;
+  }
+  .divider::before, .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 150, 185, .5), transparent);
+  }
+  .card p {
+    margin: 0 0 16px;
+    font-size: clamp(15px, 3.2vw, 18px);
+    line-height: 1.7;
+    color: rgba(255, 255, 255, .9);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+  }
+  .card p:last-of-type { margin-bottom: 0; }
+  .signature {
+    margin-top: 24px;
+    font-style: italic;
+    font-size: clamp(15px, 3.2vw, 18px);
+    color: #ffc2d6;
+    letter-spacing: .3px;
+  }
+  .signature .beat {
+    display: inline-block;
+    font-style: normal;
+    margin-left: 4px;
+    animation: beat 1.15s ease-in-out infinite;
+  }
+  .signature .from {
+    display: inline-block;
+    margin-top: 6px;
+    font-style: normal;
+    font-size: clamp(14px, 2.8vw, 16px);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 220, 232, .9);
+  }
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.28); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .heart { animation: none; opacity: var(--o); bottom: auto; top: 40%; }
+    .rays { animation: none; }
+    .bokeh span { animation: none; }
+    .card { animation: none; }
+    .signature .beat { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="rays"></div>
+<div class="bokeh" id="bokeh"></div>
+<div class="heart-field" id="field"></div>
+
+<main class="card">
+  <h1>Happy New Year, my love (laddu)! ❤️</h1>
+  <p class="sub">A little something for you</p>
+  <div class="divider">✦</div>
+  <p>Thank you for coming into my life and filling it with so much love, happiness, and beautiful moments.</p>
+  <p>You are one of the best things that has ever happened to me, and I'm truly lucky to have you.</p>
+  <p>I hope our love, joy, and happiness keep growing stronger with every passing year.</p>
+  <p>I wish to create countless beautiful memories with you and stay together forever.</p>
+  <div class="signature">Love you, sweetheart! <span class="beat">❤️</span><br><span class="from">— Karthik</span></div>
+</main>
+
+<script>
+  (function () {
+    /* sparkles */
+    const bokeh = document.getElementById('bokeh');
+    for (let i = 0; i < 40; i++) {
+      const b = document.createElement('span');
+      const s = 4 + Math.random() * 14;
+      b.style.width = b.style.height = s + 'px';
+      b.style.left = Math.random() * 100 + 'vw';
+      b.style.top = Math.random() * 100 + 'vh';
+      b.style.setProperty('--d', (2.5 + Math.random() * 4) + 's');
+      b.style.animationDelay = (-Math.random() * 6) + 's';
+      bokeh.appendChild(b);
+    }
+
+    /* hearts */
+    const field = document.getElementById('field');
+    const colors = ['#ff4d6d', '#ff758f', '#ff8fa3', '#ffa3c0', '#e6399b', '#ff85a1', '#ffb3c6'];
+    const count = 44;
+
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement('div');
+      el.className = 'heart';
+      const size = 10 + Math.random() * 26;
+      el.style.setProperty('--s', size + 'px');
+      el.style.setProperty('--c', colors[Math.floor(Math.random() * colors.length)]);
+      el.style.setProperty('--o', (0.25 + Math.random() * 0.55).toFixed(2));
+      el.style.setProperty('--drift', (Math.random() * 14 - 7).toFixed(1) + 'vw');
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = (9 + Math.random() * 10) + 's';
+      el.style.animationDelay = (-Math.random() * 14) + 's';
+      el.style.filter = 'blur(' + (Math.random() < 0.3 ? 1.6 : 0) + 'px)';
+      field.appendChild(el);
+    }
+  })();
+</script>
+</body>
+</html>
