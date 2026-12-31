@@ -172,6 +172,11 @@
   figure { cursor: pointer; }
   figure:hover { transform: translateY(-6px) scale(1.015); box-shadow: 0 22px 60px rgba(255, 90, 140, .28); }
   figure img { display: block; width: 100%; height: 170px; object-fit: cover; }
+  figure { animation: popIn .45s ease; }
+  @keyframes popIn {
+    from { opacity: .35; transform: scale(.97); }
+    to   { opacity: 1; transform: scale(1); }
+  }
   .placeholder {
     column-span: all;
     display: block;
@@ -313,6 +318,19 @@
           fig.addEventListener('click', () => openLightbox(img.src));
           gallery.appendChild(fig);
         });
+
+        /* shuffle the gallery photos every 3 seconds */
+        if (imgs.length > 1) {
+          setInterval(() => {
+            if (document.getElementById('lightbox').classList.contains('open')) return;
+            const figs = Array.from(gallery.children);
+            for (let i = figs.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [figs[i], figs[j]] = [figs[j], figs[i]];
+            }
+            figs.forEach(f => gallery.appendChild(f));
+          }, 3000);
+        }
       })
       .catch(() => { /* keep the placeholder */ });
   })();
