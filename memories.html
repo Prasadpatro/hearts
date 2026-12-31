@@ -156,8 +156,8 @@
   }
   figure {
     display: inline-block;
-    width: 100%;
-    margin: 0 0 18px;
+    width: calc(100% - 24px);
+    margin: 12px 12px 18px;
     break-inside: avoid;
     position: relative;
     border-radius: 20px;
@@ -173,7 +173,7 @@
   figure:hover { transform: translateY(-6px) scale(1.015); box-shadow: 0 22px 60px rgba(255, 90, 140, .28); }
   figure img {
     display: block;
-    height: 110px;
+    height: 90px;
     width: calc(100% + 16px);
     margin: -8px;               /* hide the edges exposed by the zigzag translate */
     object-fit: cover;
