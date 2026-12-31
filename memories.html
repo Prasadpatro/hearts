@@ -110,15 +110,9 @@
     box-shadow: 0 14px 40px rgba(0, 0, 0, .4);
     transition: transform .35s ease, box-shadow .35s ease;
   }
+  figure { cursor: pointer; }
   figure:hover { transform: translateY(-6px) scale(1.015); box-shadow: 0 22px 60px rgba(255, 90, 140, .28); }
-  figure img { display: block; width: 100%; height: auto; object-fit: cover; }
-  figure figcaption {
-    padding: 10px 14px;
-    font-size: 14px;
-    color: rgba(255, 230, 240, .9);
-    text-align: center;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, .35));
-  }
+  figure img { display: block; width: 100%; height: auto; }
   .placeholder {
     grid-column: 1 / -1;
     text-align: center;
@@ -198,12 +192,15 @@
           const fig = document.createElement('figure');
           const img = document.createElement('img');
           img.loading = 'lazy';
-          img.alt = f.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
+          img.alt = '';
           img.src = 'memories/' + encodeURIComponent(f.name);
           fig.appendChild(img);
-          const cap = document.createElement('figcaption');
-          cap.textContent = img.alt;
-          fig.appendChild(cap);
+          fig.addEventListener('click', () => {
+            const w = window.open('', '_blank');
+            if (!w) return;
+            w.document.write('<!doctype html><title>Memory</title><body style="margin:0;background:#120820;display:flex;align-items:center;justify-content:center;min-height:100vh"><img src="' + img.src + '" style="max-width:100%;max-height:100vh;display:block"></body>');
+            w.document.close();
+          });
           gallery.appendChild(fig);
         });
       })
