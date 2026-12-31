@@ -181,7 +181,32 @@
     50%      { transform: scale(1.28); }
   }
 
+  /* soft pulsing heart halos behind the card */
+  .beats { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .beats .halo {
+    position: absolute;
+    width: var(--s); height: var(--s);
+    left: var(--x); top: var(--y);
+    transform: translate(-50%, -50%) rotate(-45deg);
+    background: var(--c);
+    opacity: 0;
+    filter: blur(26px);
+    animation: haloPulse var(--d) ease-in-out infinite;
+  }
+  .beats .halo::before, .beats .halo::after {
+    content: ""; position: absolute; width: 100%; height: 100%;
+    background: inherit; border-radius: 50%;
+  }
+  .beats .halo::before { top: -50%; left: 0; }
+  .beats .halo::after { left: 50%; top: 0; }
+  @keyframes haloPulse {
+    0%, 100% { opacity: 0; transform: translate(-50%, -50%) rotate(-45deg) scale(.55); }
+    45%      { opacity: var(--o); transform: translate(-50%, -50%) rotate(-45deg) scale(1.15); }
+    75%      { opacity: var(--o); transform: translate(-50%, -50%) rotate(-45deg) scale(1.05); }
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    .beats .halo { animation: none; opacity: calc(var(--o) * .6); }
     .heart { animation: none; opacity: var(--o); bottom: auto; top: 40%; }
     .rays { animation: none; }
     .bokeh span { animation: none; }
@@ -192,6 +217,7 @@
 </head>
 <body>
 <div class="rays"></div>
+<div class="beats" id="beats"></div>
 <div class="bokeh" id="bokeh"></div>
 <div class="heart-field" id="field"></div>
 
@@ -203,7 +229,7 @@
   <p>You are one of the best things that has ever happened to me, and I'm truly lucky to have you.</p>
   <p>I hope our love, joy, and happiness keep growing stronger with every passing year.</p>
   <p>I wish to create countless beautiful memories with you and stay together forever.</p>
-  <div class="signature">Love you, sweetheart! <span class="beat">❤️</span><br><span class="from">— Karthik</span></div>
+  <div class="signature">Love you, sweetheart! <span class="beat">❤️</span><br><span class="from">Karthik ❤️ Lavanya</span></div>
 </main>
 
 <script>
@@ -219,6 +245,22 @@
       b.style.setProperty('--d', (2.5 + Math.random() * 4) + 's');
       b.style.animationDelay = (-Math.random() * 6) + 's';
       bokeh.appendChild(b);
+    }
+
+    /* pulsing heart halos */
+    const beats = document.getElementById('beats');
+    const haloColors = ['#ff4d6d', '#ff758f', '#e6399b', '#c9184a', '#ff85a1'];
+    for (let i = 0; i < 7; i++) {
+      const h = document.createElement('div');
+      h.className = 'halo';
+      h.style.setProperty('--s', (140 + Math.random() * 240) + 'px');
+      h.style.setProperty('--x', (10 + Math.random() * 80) + 'vw');
+      h.style.setProperty('--y', (10 + Math.random() * 80) + 'vh');
+      h.style.setProperty('--c', haloColors[Math.floor(Math.random() * haloColors.length)]);
+      h.style.setProperty('--o', (0.16 + Math.random() * 0.2).toFixed(2));
+      h.style.setProperty('--d', (4 + Math.random() * 5) + 's');
+      h.style.animationDelay = (-Math.random() * 6) + 's';
+      beats.appendChild(h);
     }
 
     /* hearts */
