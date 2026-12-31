@@ -171,7 +171,20 @@
   @media (max-width: 460px) { .gallery { column-count: 1; } }
   figure { cursor: pointer; }
   figure:hover { transform: translateY(-6px) scale(1.015); box-shadow: 0 22px 60px rgba(255, 90, 140, .28); }
-  figure img { display: block; width: 100%; height: 170px; object-fit: cover; }
+  figure img {
+    display: block;
+    height: 110px;
+    width: calc(100% + 16px);
+    margin: -8px;               /* hide the edges exposed by the zigzag translate */
+    object-fit: cover;
+    animation: zigzag var(--zzd, 6s) ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  @keyframes zigzag {
+    0%   { transform: translate(-8px, 4px) rotate(-1.2deg) scale(1.04); }
+    50%  { transform: translate(8px, -4px) rotate(1.2deg) scale(1.04); }
+    100% { transform: translate(-8px, 4px) rotate(-1.2deg) scale(1.04); }
+  }
   figure { animation: popIn .45s ease; }
   @keyframes popIn {
     from { opacity: .35; transform: scale(.97); }
@@ -194,6 +207,7 @@
     .floating span { animation: none; opacity: calc(var(--o) * .6); bottom: auto; top: 50%; }
     .message .signature .beat { animation: none; }
     .photo-backdrop .pb-track { animation: none; }
+    figure img { animation: none; margin: 0; width: 100%; }
   }
 </style>
 </head>
@@ -314,6 +328,7 @@
           img.loading = 'lazy';
           img.alt = '';
           img.src = 'memories/' + encodeURIComponent(f.name);
+          img.style.setProperty('--zzd', (5 + Math.random() * 4).toFixed(1) + 's');
           fig.appendChild(img);
           fig.addEventListener('click', () => openLightbox(img.src));
           gallery.appendChild(fig);
