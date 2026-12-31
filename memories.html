@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Memories ❤️</title>
+<style>
+  :root {
+    --pink: #ff8fb3;
+    --rose: #ff5d8f;
+    --deep: #b8004a;
+    --bg1: #1a0a2e;
+    --bg2: #2b0f45;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background:
+      radial-gradient(60vmax 60vmax at 15% 10%, rgba(255, 90, 150, .25), transparent 60%),
+      radial-gradient(55vmax 55vmax at 85% 15%, rgba(200, 80, 255, .2), transparent 60%),
+      radial-gradient(60vmax 60vmax at 50% 110%, rgba(255, 70, 120, .25), transparent 60%),
+      linear-gradient(160deg, var(--bg1), var(--bg2) 45%, #120820);
+    color: #fff;
+    font-family: "Georgia", "Palatino Linotype", "Times New Roman", serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  /* floating hearts backdrop */
+  .floating { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+  .floating span {
+    position: absolute;
+    bottom: -10vh;
+    color: var(--c);
+    font-size: var(--s);
+    opacity: 0;
+    animation: floatUp var(--d) linear infinite;
+    animation-delay: var(--dl);
+    text-shadow: 0 0 18px rgba(255, 120, 170, .35);
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(0) rotate(-8deg); opacity: 0; }
+    12%  { opacity: var(--o); }
+    88%  { opacity: var(--o); }
+    100% { transform: translateY(-115vh) rotate(8deg); opacity: 0; }
+  }
+  main {
+    position: relative;
+    z-index: 1;
+    width: min(960px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 48px 0 64px;
+  }
+  header { text-align: center; margin-bottom: 38px; }
+  h1 {
+    margin: 0 0 6px;
+    font-size: clamp(26px, 6vw, 46px);
+    font-weight: 700;
+    line-height: 1.15;
+    background: linear-gradient(90deg, #ffd6e4, #ff9fc0, #ffd6e4);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 28px rgba(255, 120, 170, .25);
+  }
+  .sub {
+    margin: 0;
+    font-size: clamp(11px, 2vw, 13px);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255, 210, 225, .8);
+  }
+  .divider { display: flex; align-items: center; gap: 12px; margin: 20px auto 0; max-width: 420px; color: #ff8fb3; font-size: 15px; }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 150, 185, .5), transparent); }
+
+  .message {
+    max-width: 680px;
+    margin: 26px auto 44px;
+    padding: clamp(20px, 4vw, 32px) clamp(18px, 4vw, 34px);
+    text-align: center;
+    background: linear-gradient(170deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .05));
+    border: 1px solid rgba(255, 200, 220, .28);
+    border-radius: 26px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .15);
+  }
+  .message p {
+    margin: 0 0 16px;
+    font-size: clamp(15px, 3vw, 18px);
+    line-height: 1.75;
+    color: rgba(255, 255, 255, .9);
+  }
+  .message p:last-child { margin-bottom: 0; }
+  .message .signature { margin-top: 20px; font-style: italic; color: #ffc2d6; letter-spacing: .3px; }
+  .message .signature .beat { display: inline-block; margin-left: 4px; animation: beat 1.15s ease-in-out infinite; }
+  @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.28); } }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 18px;
+  }
+  figure {
+    margin: 0;
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 200, 220, .22);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, .4);
+    transition: transform .35s ease, box-shadow .35s ease;
+  }
+  figure:hover { transform: translateY(-6px) scale(1.015); box-shadow: 0 22px 60px rgba(255, 90, 140, .28); }
+  figure img { display: block; width: 100%; height: auto; object-fit: cover; }
+  figure figcaption {
+    padding: 10px 14px;
+    font-size: 14px;
+    color: rgba(255, 230, 240, .9);
+    text-align: center;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, .35));
+  }
+  .placeholder {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 34px 18px;
+    border: 2px dashed rgba(255, 170, 200, .4);
+    border-radius: 22px;
+    color: rgba(255, 215, 230, .85);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .placeholder code { background: rgba(0, 0, 0, .35); padding: 2px 6px; border-radius: 6px; font-size: 13px; }
+  footer { margin-top: 40px; text-align: center; color: rgba(255, 220, 232, .75); font-size: 14px; font-style: italic; }
+  @media (prefers-reduced-motion: reduce) {
+    .floating span { animation: none; opacity: calc(var(--o) * .6); bottom: auto; top: 50%; }
+    .message .signature .beat { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="floating" id="floating"></div>
+
+<main>
+  <header>
+    <h1>Our Memories ❤️</h1>
+    <p class="sub">Karthik &amp; Lavanya</p>
+    <div class="divider">✦</div>
+  </header>
+
+  <section class="message">
+    <p>Every picture here is a little piece of us — a laugh we shared, a place we went, a moment that somehow felt like forever.</p>
+    <p>Take a walk through these memories; each one reminds me how lucky I am to walk through life with you.</p>
+    <p>Here's to many more moments, many more smiles, and many more chapters of our story together.</p>
+    <p class="signature">Forever yours, Karthik <span class="beat">❤️</span></p>
+  </section>
+
+  <section class="gallery" id="gallery">
+    <div class="placeholder">
+      Our photos will appear here soon ❤️<br>
+      <small>(upload your pictures into the <code>memories/</code> folder of this repository — they'll show up automatically)</small>
+    </div>
+  </section>
+
+  <footer>Made with love, one memory at a time</footer>
+</main>
+
+<script>
+  (function () {
+    /* floating hearts */
+    const fl = document.getElementById('floating');
+    const colors = ['#ff4d6d', '#ff758f', '#ff8fa3', '#ffa3c0', '#e6399b', '#ff85a1', '#ffb3c6'];
+    const glyphs = ['❤', '♥', '♡', '💕', '💗'];
+    for (let i = 0; i < 26; i++) {
+      const s = document.createElement('span');
+      s.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+      s.style.setProperty('--c', colors[Math.floor(Math.random() * colors.length)]);
+      s.style.setProperty('--s', (14 + Math.random() * 26) + 'px');
+      s.style.setProperty('--o', (0.25 + Math.random() * 0.5).toFixed(2));
+      s.style.setProperty('--d', (10 + Math.random() * 12) + 's');
+      s.style.setProperty('--dl', (-Math.random() * 16) + 's');
+      s.style.left = Math.random() * 100 + 'vw';
+      fl.appendChild(s);
+    }
+
+    /* try to load photos from the memories/ folder via the GitHub API */
+    const gallery = document.getElementById('gallery');
+    const owner = 'Prasadpatro', repo = 'hearts', folder = 'memories';
+    const exts = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'JPG', 'PNG', 'JPEG', 'WEBP'];
+    const api = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + folder;
+
+    fetch(api)
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(items => {
+        const imgs = (items || []).filter(f => f.type === 'file' && exts.some(e => f.name.endsWith('.' + e)));
+        if (!imgs.length) return;
+        gallery.innerHTML = '';
+        imgs.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })).forEach(f => {
+          const fig = document.createElement('figure');
+          const img = document.createElement('img');
+          img.loading = 'lazy';
+          img.alt = f.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
+          img.src = 'memories/' + encodeURIComponent(f.name);
+          fig.appendChild(img);
+          const cap = document.createElement('figcaption');
+          cap.textContent = img.alt;
+          fig.appendChild(cap);
+          gallery.appendChild(fig);
+        });
+      })
+      .catch(() => { /* keep the placeholder */ });
+  })();
+</script>
+</body>
+</html>
