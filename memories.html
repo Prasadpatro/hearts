@@ -96,12 +96,14 @@
   @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.28); } }
 
   .gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 18px;
+    column-count: 3;
+    column-gap: 18px;
   }
   figure {
-    margin: 0;
+    display: inline-block;
+    width: 100%;
+    margin: 0 0 18px;
+    break-inside: avoid;
     position: relative;
     border-radius: 20px;
     overflow: hidden;
@@ -110,11 +112,14 @@
     box-shadow: 0 14px 40px rgba(0, 0, 0, .4);
     transition: transform .35s ease, box-shadow .35s ease;
   }
+  @media (max-width: 760px) { .gallery { column-count: 2; } }
+  @media (max-width: 460px) { .gallery { column-count: 1; } }
   figure { cursor: pointer; }
   figure:hover { transform: translateY(-6px) scale(1.015); box-shadow: 0 22px 60px rgba(255, 90, 140, .28); }
   figure img { display: block; width: 100%; height: auto; }
   .placeholder {
-    grid-column: 1 / -1;
+    column-span: all;
+    display: block;
     text-align: center;
     padding: 34px 18px;
     border: 2px dashed rgba(255, 170, 200, .4);
